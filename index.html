@@ -111,6 +111,111 @@
                 </li>
             </ul>
         </section>
+
+        <!-- The vision area shares the company goal for the future -->
+        <section class="visionarea" id="vision" aria-labelledby="vision-title">
+            <img class="visionphoto" src="images/vision.jpg" alt="">
+            <!-- The vision title message and Learn More link stay in one block for the page layout -->
+            <div class="visiontext">
+                <h2 id="vision-title">Our Vision</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec posuere augue vel lectus tincidunt, sed viverra erat aliquet.</p>
+                <a class="visionlink" href="#about">Learn More</a>
+            </div>
+        </section>
+
+        <!-- The team area introduces the two people shown in the mockup -->
+        <section class="peoplearea" id="team" aria-labelledby="team-title">
+            <h2 id="team-title">Our Team</h2>
+            <!-- Each li keeps one team member photo and details together -->
+            <ul class="peoplelist">
+                <li class="personitem">
+                    <img class="personphoto" src="images/john.jpg" alt="John Doe">
+                    <!-- John name role and short bio stay together so his profile can be styled as one card -->
+                    <div class="personwords">
+                        <h3>John Doe</h3>
+                        <p class="personrole">CEO and Co-owner</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam vitae augue id justo feugiat tincidunt.</p>
+                    </div>
+                </li>
+                <li class="personitem">
+                    <img class="personphoto" src="images/bob.jpg" alt="Bob Rite">
+                    <!-- For Bob we use the same structure as the John profile block -->
+                    <div class="personwords">
+                        <h3>Bob Rite</h3>
+                        <p class="personrole">CFO and Co-owner</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at neque vitae justo commodo consequat.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- The contact area gives visitors ways to send a message and find details -->
+        <section class="contactarea" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Us</h2>
+            <section class="messagearea" aria-labelledby="message-title">
+                <h3 id="message-title">Send us a message</h3>
+                <!-- The form collects the visitor name email and message in one place -->
+                <form class="messageform">
+                    <!-- This div groups the name label and field for shared styling -->
+                    <div class="formrow">
+                        <label for="visitor-name">Full Name</label>
+                        <input id="visitor-name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <!-- This div keeps the email label beside the field where visitors enter their address -->
+                    <div class="formrow">
+                        <label for="visitor-email">Email</label>
+                        <input id="visitor-email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <!-- The message row keeps its label beside the larger box for writing a full note -->
+                    <div class="formrow">
+                        <label for="visitor-message">Message</label>
+                        <textarea id="visitor-message" name="message" rows="6" required></textarea>
+                    </div>
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+
+            <!-- The hours area uses a table to show the weekly opening times clearly -->
+            <section class="hoursarea" aria-labelledby="hours-title">
+                <h3 id="hours-title">Hours of Operation</h3>
+                <table class="hourstable">
+                    <!-- The thead tag holds the table heading row -->
+                    <thead>
+                        <!-- The tr tag creates a row for the column headings -->
+                        <tr>
+                            <!-- A th tag names each column in the table -->
+                            <th scope="col">Days</th>
+                            <th scope="col">Hours</th>
+                        </tr>
+                    </thead>
+                    <!-- The tbody tag holds the schedule rows below the headings -->
+                    <tbody>
+                        <tr>
+                            <!-- This th tag names the day group for this row -->
+                            <th scope="row">Monday - Friday</th>
+                            <td>9 AM - 6 PM</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Saturday - Sunday</th>
+                            <td>Closed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="locationarea" aria-labelledby="location-title">
+                <h3 id="location-title">Location</h3>
+                <!-- AI prompt used:  give me the code to add a map in
+                  an html file so that it will show the location of algaquin college in ottawa -->
+                <iframe
+                    class="locationmap"
+                    src="https://maps.google.com/maps?q=Algonquin%20College%20Ottawa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    title="Map showing Algonquin College in Ottawa"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </section>
+        </section>
     </main>
 
     <!-- At the bottom the footer can show contact details -->
