@@ -10,6 +10,27 @@
 <body>
     <!-- The header will hold the logo and menu links -->
     <header class="top-box">
+        <!--when a user click the logo it will take to the home page -->
+        <a class="brandlink" href="#home">
+            <img src="images/logo.png" alt="Three Star Media home">
+        </a>
+
+        <!-- those links will help visitors to explore the site easily -->
+        <nav class="menuarea" aria-label="Main menu">
+            <ul class="menulist">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Visitors can use this form to search the site -->
+            <form class="searchbox" role="search">
+                <input type="search" name="q" aria-label="Search" placeholder="Search">
+                <button type="submit" aria-label="Submit search">Search</button>
+            </form>
+        </nav>
     </header>
 
     <!-- Page sections and other main content will go here -->
