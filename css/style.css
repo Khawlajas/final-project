@@ -1,1 +1,259 @@
-/* I will add the page styles in a later step. */
+/* Reset browser spacing and make element sizes easier to control */
+*,
+*::before,
+*::after {
+    /* Include padding and borders inside each element width */
+    box-sizing: border-box;
+}
+
+body {
+    /* Remove the browser margin so page backgrounds reach each edge */
+    margin: 0;
+    color: #222;
+    background: #fff;
+    /* Use the required Google font throughout the page */
+    font-family: "Open Sans", sans-serif;
+}
+
+img {
+    /* Remove the inline image gap and prevent images from overflowing */
+    display: block;
+    max-width: 100%;
+}
+
+/* Stack the header parts so they fit narrow screens */
+.top-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    /* Center header content within the 1200px page width on wide screens */
+    padding: 1rem max(1rem, calc((100% - 1200px) / 2));
+    background: #222;
+}
+
+.brandlink {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    padding: 0.5rem;
+    /* Give the logo its gold background from the mobile mockup */
+    background: #c78c06;
+}
+
+.brandlink img {
+    width: 6rem;
+    /* Keep the logo image in its original shape */
+    height: auto;
+}
+
+.menuarea {
+    /* Let navigation and search use the full space on narrow screens */
+    width: 100%;
+}
+
+.menulist {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 1rem;
+    padding: 0;
+    /* Remove list markers because these items are navigation links */
+    list-style: none;
+    text-align: center;
+}
+
+.menulist a {
+    /* Make each link easy to tap across the full row */
+    display: block;
+    padding: 0.6rem 0.75rem;
+    color: #c78c06;
+    text-decoration: none;
+}
+
+.menulist li:first-child a {
+    color: #222;
+    /* Highlight the home link  */
+    background: #c78c06;
+}
+
+.searchbox {
+    display: flex;
+    /* Keep the search form as wide as the mobile menu */
+    width: 100%;
+}
+
+.searchbox input {
+    /* Let the input use remaining space without forcing overflow */
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem;
+    border: 1px solid #ccc;
+    /* Match the input text to the page font */
+    font: inherit;
+}
+
+.searchbox button {
+    /* place the search icon parts inside this button */
+    position: relative;
+    width: 2.5rem;
+    border: 1px solid #c78c06;
+    background: #222;
+    font-size: 0;
+    cursor: pointer;
+}
+
+.searchbox button::before {
+    position: absolute;
+    /* Draw the round part of the search icon */
+    top: 0.55rem;
+    left: 0.55rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid #c78c06;
+    border-radius: 50%;
+    content: "";
+}
+
+.searchbox button::after {
+    position: absolute;
+    /* Draw the short handle of the search icon */
+    top: 1.3rem;
+    left: 1.25rem;
+    width: 0.45rem;
+    border-top: 2px solid #c78c06;
+    content: "";
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+/* Keep the hero image behind a readable text panel */
+.welcomebanner {
+    /* Position the image and text using the hero section as their frame */
+    position: relative;
+    display: flex;
+    min-height: 27rem;
+    align-items: center;
+    /* Hide image edges when the picture is cropped to fill the hero */
+    overflow: hidden;
+    /* Keep hero content centered within the 1200px page width */
+    padding: 2rem max(1rem, calc((100% - 1200px) / 2));
+    background: #222;
+}
+
+.bannerphoto {
+    /* Place the image behind the text and fill the whole hero area */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Crop the picture instead of stretching it out of shape */
+    object-fit: cover;
+    object-position: center;
+}
+
+.bannertext {
+    /* Keep the text above the image */
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    color: #fff;
+    /* Darken the photo behind the words for clear contrast */
+    background: rgb(34 34 34 / 75%);
+}
+
+.bannertext h1 {
+    margin: 0 0 1rem;
+    /* Scale the title with the screen while keeping a readable size */
+    font-size: clamp(2.25rem, 8vw, 4rem);
+    line-height: 1.15;
+}
+
+.bannertext p {
+    margin: 0 0 1.25rem;
+    /* Add space between lines so the paragraph is easier to read */
+    line-height: 1.55;
+}
+
+.connectbutton {
+    display: inline-flex;
+    align-items: center;
+    /* Keep the text and arrow together with clear space between them */
+    gap: 1.5rem;
+    padding: 1.2rem 1.4rem;
+    color: #222;
+    background: #c78c06;
+    text-decoration: none;
+}
+
+.connectbutton::after {
+    /* Make a small triangle for the button arrow without an extra image */
+    width: 0;
+    height: 0;
+    border-top: 0.55rem solid transparent;
+    border-bottom: 0.55rem solid transparent;
+    border-left: 0.7rem solid #222;
+    content: "";
+}
+
+/* Use a wider layout when the screen can fit the header in one row */
+@media (min-width: 760px) {
+    .top-box {
+        /* Put the logo and navigation into two clear columns */
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 1rem;
+        padding-block: 1.5rem;
+    }
+
+    .brandlink {
+        align-self: auto;
+        padding: 0;
+        background: transparent;
+    }
+
+    .brandlink img {
+        width: 5rem;
+    }
+
+    .menuarea {
+        display: flex;
+        /* Allow the menu to shrink inside the header grid */
+        min-width: 0;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .menulist {
+        /* Share available space between the horizontal menu links */
+        flex: 1;
+        flex-direction: row;
+        justify-content: space-between;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .menulist a {
+        padding: 0.8rem 0.5rem;
+        /* Keep each link label on one line on desktop */
+        white-space: nowrap;
+    }
+
+    .searchbox {
+        /* Keep search wide enough to use but let it adapt to screen size */
+        flex: 0 0 clamp(9rem, 19vw, 14rem);
+        width: auto;
+    }
+
+    .welcomebanner {
+        min-height: 30rem;
+    }
+
+    .bannertext {
+        max-width: 960px;
+        /* Align the panel with the start of the page content */
+        margin-left: 0;
+        padding: 2rem;
+    }
+}
