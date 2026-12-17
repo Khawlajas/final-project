@@ -279,6 +279,196 @@ img {
     content: "\25B6";
 }
 
+/* Show the vision photograph behind the short company statement */
+.visionarea {
+    position: relative;
+    min-height: 18rem;
+    overflow: hidden;
+    background: #222;
+}
+
+.visionphoto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.visiontext {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+    color: #fff;
+}
+
+.visiontext h2 {
+    margin: 0 0 1rem;
+    font-size: 2.5rem;
+}
+
+.visiontext p {
+    margin: 0 0 1.25rem;
+    line-height: 1.55;
+}
+
+.visionlink {
+    display: inline-block;
+    padding: 1rem;
+    border: 1px solid #c78c06;
+    color: #fff;
+    background: #222;
+    text-decoration: none;
+}
+
+/* Stack the team profiles and keep them within the page width */
+.peoplearea {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.peoplearea h2 {
+    margin: 0 0 1rem;
+    font-size: 2.5rem;
+}
+
+.peoplelist {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.personitem {
+    background: #ffe6ac;
+}
+
+.personphoto {
+    width: 100%;
+}
+
+.personwords {
+    padding: 1rem;
+}
+
+.personwords h3 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.personrole {
+    margin: 0;
+    padding: 0.45rem 0;
+    border-bottom: 2px solid #c78c06;
+    font-weight: 700;
+}
+
+.personwords p:last-child {
+    margin: 1rem 0 0;
+    line-height: 1.55;
+}
+
+/* Keep contact details grouped and easy to scan on a narrow screen */
+.contactarea {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.contactarea h2 {
+    margin: 0 0 1rem;
+    font-size: 2.5rem;
+}
+
+.messagearea,
+.hoursarea,
+.locationarea {
+    margin-bottom: 1.5rem;
+}
+
+.contactarea h3 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+}
+
+.messageform {
+    display: flex;
+    flex-direction: column;
+}
+
+.formrow {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+}
+
+.formrow label {
+    margin-bottom: 0.25rem;
+}
+
+.formrow input,
+.formrow textarea {
+    width: 100%;
+    border: 1px solid #222;
+    padding: 0.55rem;
+    font: inherit;
+}
+
+.formrow textarea {
+    resize: vertical;
+}
+
+.messageform button {
+    align-self: flex-start;
+    border: 0;
+    padding: 0.65rem 1rem;
+    color: #fff;
+    background: #222;
+    font: inherit;
+}
+
+.hourstable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hourstable th,
+.hourstable td {
+    border: 1px solid #222;
+    padding: 0.65rem;
+    text-align: left;
+}
+
+.hourstable thead {
+    color: #222;
+    background: #ffe6ac;
+}
+
+.locationmap {
+    width: 100%;
+    min-height: 24rem;
+    border: 0;
+}
+
+/* Finish the page with a dark footer and small footer text */
+.bottom-box {
+    padding: 1.25rem max(1rem, calc((100% - 1200px) / 2));
+    color: #fff;
+    background: #222;
+}
+
+.bottom-box p {
+    margin: 0;
+}
+
+.bottom-box p + p {
+    margin-top: 0.35rem;
+}
+
 /* Use a wider layout when the screen can fit the header in one row */
 @media (min-width: 760px) {
     .top-box {
@@ -371,5 +561,51 @@ img {
     .serviceoption:nth-child(4),
     .serviceoption:nth-child(5) {
         grid-column: span 3;
+    }
+
+    /* Raise the team profiles on two desktop cards with split image and text columns */
+    .peoplelist {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .personitem {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    .personitem:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .personitem:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .personitem:last-child .personphoto {
+        order: 2;
+    }
+
+    .personitem:last-child .personwords {
+        order: 1;
+    }
+
+    /* Use two contact columns and let hours operation span the full width */
+    .contactarea {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .contactarea h2,
+    .hoursarea {
+        grid-column: 1 / -1;
+    }
+
+    .messagearea,
+    .locationarea {
+        margin-bottom: 0;
     }
 }
