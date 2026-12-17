@@ -197,6 +197,88 @@ img {
     content: "";
 }
 
+/* Give the about story a pale gold background that can bleed across the screen */
+.storyarea {
+    padding: 1rem max(1rem, calc((100% - 1200px) / 2));
+    background: #ffe6ac;
+}
+
+.storyphoto {
+    width: 100%;
+}
+
+.storywords {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.storywords h2 {
+    margin: 1rem 0;
+    font-size: 2.5rem;
+}
+
+.storywords p {
+    margin: 0 0 1rem;
+    line-height: 1.55;
+}
+
+/* Stack the service cards and keep every card inside the same 1200px area */
+.servicearea {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.servicearea h2 {
+    margin: 0 0 1rem;
+    font-size: 2.5rem;
+}
+
+.servicechoices {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.serviceoption {
+    background: #ffe6ac;
+}
+
+.servicephoto {
+    width: 100%;
+}
+
+.servicetext {
+    padding: 1rem;
+}
+
+.servicetext h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.75rem;
+}
+
+.servicetext p {
+    margin: 0 0 1rem;
+    line-height: 1.55;
+}
+
+.servicebutton {
+    display: inline-block;
+    padding: 1rem;
+    color: #fff;
+    background: #222;
+    text-decoration: none;
+}
+
+/* Add the small arrow after each service button label */
+.servicebutton::after {
+    margin-left: 0.7rem;
+    content: "\25B6";
+}
+
 /* Use a wider layout when the screen can fit the header in one row */
 @media (min-width: 760px) {
     .top-box {
@@ -255,5 +337,39 @@ img {
         /* Align the panel with the start of the page content */
         margin-left: 0;
         padding: 2rem;
+    }
+
+    /* Place the about image and words beside each other on wide screens */
+    .storyarea {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .storyphoto {
+        height: 100%;
+        max-height: 19rem;
+        object-fit: cover;
+    }
+
+    .storywords h2 {
+        margin-top: 0;
+    }
+
+    /* Build a six column grid so the first row has three cards and the next row has two cards */
+    .servicechoices {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .serviceoption {
+        grid-column: span 2;
+    }
+
+    .serviceoption:nth-child(4),
+    .serviceoption:nth-child(5) {
+        grid-column: span 3;
     }
 }
