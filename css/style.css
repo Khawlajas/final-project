@@ -554,13 +554,12 @@ img {
         gap: 1rem;
     }
 
-    .serviceoption {
-        grid-column: span 2;
+    .serviceoption:nth-child(-n + 2) {
+        grid-column: span 3;
     }
 
-    .serviceoption:nth-child(4),
-    .serviceoption:nth-child(5) {
-        grid-column: span 3;
+    .serviceoption:nth-child(n + 3) {
+        grid-column: span 2;
     }
 
     /* Raise the team profiles on two desktop cards with split image and text columns */
@@ -602,6 +601,20 @@ img {
     .contactarea h2,
     .hoursarea {
         grid-column: 1 / -1;
+    }
+
+    .messagearea {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .locationarea {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .hoursarea {
+        grid-row: 3;
     }
 
     .messagearea,
